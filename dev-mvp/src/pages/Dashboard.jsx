@@ -10,6 +10,9 @@ export default function Dashboard() {
   const [insights, setInsights] = useState([]);
   const [suggestions, setSuggestions] = useState([]);
 
+  console.log("Insights:", insights);
+  console.log("Suggestions:", suggestions);
+
   useEffect(() => {
   fetch("http://localhost:5000/metrics")
     .then(res => res.json())
@@ -43,8 +46,8 @@ export default function Dashboard() {
         <MetricsCard title="PR Throughput" value={metrics.prThroughput} />
       </div>
 
-      <Insights metrics={metrics} />
-      <Suggestions metrics={metrics} />
+      <Insights insights={insights} />
+      <Suggestions suggestions={suggestions} />
     </div>
   );
 }
